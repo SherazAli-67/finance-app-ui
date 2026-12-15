@@ -4,7 +4,6 @@ import 'package:finance_app_ui/core/app_colors.dart';
 import 'package:finance_app_ui/core/app_data.dart';
 import 'package:finance_app_ui/core/app_textstyles.dart';
 import 'package:finance_app_ui/core/asset_res.dart';
-import 'package:finance_app_ui/core/models/contact_model.dart';
 import 'package:finance_app_ui/presentation/providers/send_money_provider.dart';
 import 'package:finance_app_ui/presentation/widgets/background_glow.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,8 +11,27 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class SendMoneyScreen extends StatelessWidget {
+class SendMoneyScreen extends StatefulWidget {
   const SendMoneyScreen({super.key});
+
+  @override
+  State<SendMoneyScreen> createState() => _SendMoneyScreenState();
+}
+
+class _SendMoneyScreenState extends State<SendMoneyScreen> {
+  late final PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(viewportFraction: 0.3, initialPage: AppData.selectedContactIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,33 +47,25 @@ class SendMoneyScreen extends StatelessWidget {
             child: Padding(
               padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.screenTopGap, NumberConstant.horizontalPadding, NumberConstant.screenTopGap),
               child: Column(
-                spacing: 24,
                 children: [
                   _buildAppBar(context),
+                  const SizedBox(height: 28),
                   _buildContacts(provider),
-                  Column(
-                    spacing: 4,
-                    children: [
-                      Text(contact.name, style: AppTextStyles.contactName),
-                      Text(contact.phone, style: AppTextStyles.contactPhone),
-                    ],
+                  const SizedBox(height: 18),
+                  Text(contact.name, style: AppTextStyles.contactName, textAlign: .center),
+                  Text(contact.phone, style: AppTextStyles.contactPhone.copyWith(color: AppColors.white.withValues(alpha: 0.85)), textAlign: .center),
+                  const Spacer(flex: 2),
+                  Text(contact.amount, style: AppTextStyles.sendAmount, textAlign: .center),
+                  const SizedBox(height: 18),
+                  _buildCurrencyChips(provider),
+                  const Spacer(flex: 3),
+                  Align(
+                    alignment: .centerLeft,
+                    child: Text(StringConst.selectCard, style: AppTextStyles.sectionTitle),
                   ),
-                  Column(
-                    spacing: 20,
-                    children: [
-                      Text(contact.amount, style: AppTextStyles.sendAmount),
-                      _buildCurrencyChips(provider),
-                    ],
-                  ),
-                  Column(
-                    spacing: 16,
-                    crossAxisAlignment: .start,
-                    children: [
-                      Text(StringConst.selectCard, style: AppTextStyles.sectionTitle),
-                      _buildCardSelector(),
-                    ],
-                  ),
-                  const Spacer(),
+                  const SizedBox(height: 16),
+                  _buildCardSelector(),
+                  const Spacer(flex: 4),
                   GestureDetector(
                     onTap: () {},
                     child: Container(
@@ -86,38 +96,48 @@ class SendMoneyScreen extends StatelessWidget {
           ),
         ),
         Expanded(child: Text(StringConst.sendMoney, style: AppTextStyles.sendMoneyTitle, textAlign: .center)),
-        Opacity(opacity: 0, child: Padding(padding: .all(4), child: SvgPicture.asset(AssetRes.icArrowLeft))),
+        const SizedBox(width: 26),
       ],
     );
   }
 
   Widget _buildContacts(SendMoneyProvider provider) {
     return SizedBox(
-      height: 100,
-      child: ListView.separated(
-        scrollDirection: .horizontal,
+      height: 110,
+      child: PageView.builder(
+        controller: _pageController,
         itemCount: AppData.contacts.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 16),
-        itemBuilder: (ctx, i) => _buildContactAvatar(AppData.contacts[i], i == provider.selectedContactIndex, () => provider.selectContact(i)),
-      ),
-    );
-  }
-
-  Widget _buildContactAvatar(ContactModel contact, bool selected, VoidCallback onTap) {
-    final size = selected ? 94.0 : 70.0;
-    return GestureDetector(
-      onTap: onTap,
-      child: Align(
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: .circle,
-            border: selected ? .all(color: AppColors.lime, width: 3) : null,
-          ),
-          padding: .all(selected ? NumberConstant.contactSelectedPadding : 0),
-          child: ClipOval(child: Image.asset(contact.avatar, fit: .cover)),
-        ),
+        onPageChanged: provider.selectContact,
+        itemBuilder: (ctx, i) {
+          final selected = i == provider.selectedContactIndex;
+          final size = selected ? 94.0 : 70.0;
+          final ring = selected
+              ? AssetRes.ellipseSelected
+              : (i < provider.selectedContactIndex ? AssetRes.ellipseContactA : AssetRes.ellipseContactB);
+          return Center(
+            child: GestureDetector(
+              onTap: () {
+                provider.selectContact(i);
+                _pageController.animateToPage(i, duration: const Duration(milliseconds: 280), curve: Curves.easeOut);
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                width: size,
+                height: size,
+                child: Stack(
+                  alignment: .center,
+                  children: [
+                    SvgPicture.asset(ring, width: size, height: size, fit: .contain),
+                    Padding(
+                      padding: .all(selected ? 5 : 3),
+                      child: ClipOval(child: Image.asset(AppData.contacts[i].avatar, fit: .cover, width: size, height: size)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -150,11 +170,11 @@ class SendMoneyScreen extends StatelessWidget {
       decoration: BoxDecoration(color: AppColors.whiteGlass, borderRadius: .circular(NumberConstant.cardRadius)),
       padding: .symmetric(horizontal: NumberConstant.cardSelectorHPadding, vertical: NumberConstant.cardSelectorVPadding),
       child: Row(
-        spacing: 17,
         children: [
-          SvgPicture.asset(card.logo),
+          SvgPicture.asset(card.logo, width: 35, height: 27),
+          const SizedBox(width: 17),
           Expanded(child: Text(card.name, style: AppTextStyles.cardLabel)),
-          Transform.rotate(angle: 1.57, child: SvgPicture.asset(AssetRes.icDropdown)),
+          Transform.rotate(angle: 1.614, child: SvgPicture.asset(AssetRes.icDropdown)),
         ],
       ),
     );
