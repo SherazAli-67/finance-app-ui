@@ -15,43 +15,36 @@ class AppBottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: SizedBox(
-        height: 72,
-        child: Stack(
-          clipBehavior: .none,
-          alignment: .bottomCenter,
-          children: [
-            Positioned.fill(
-              child: CustomPaint(painter: _BottomBarPainter()),
+      child: Stack(
+        clipBehavior: .none,
+        alignment: .bottomCenter,
+        children: [
+          Positioned.fill(child: CustomPaint(painter: _BottomBarPainter())),
+          Padding(
+            padding: .only(top: 18, bottom: 8),
+            child: Row(
+              mainAxisAlignment: .spaceAround,
+              children: [
+                _buildNavIcon(AssetRes.icNavHome, 0),
+                _buildNavIcon(AssetRes.icNavCard, 1),
+                Padding(padding: .symmetric(horizontal: 24), child: const SizedBox.shrink()),
+                _buildNavIcon(AssetRes.icNavChat, 2),
+                _buildNavIcon(AssetRes.icNavSettings, 3),
+              ],
             ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 8,
-              child: Row(
-                mainAxisAlignment: .spaceAround,
-                children: [
-                  _buildNavIcon(AssetRes.icNavHome, 0),
-                  _buildNavIcon(AssetRes.icNavCard, 1),
-                  const SizedBox(width: 48),
-                  _buildNavIcon(AssetRes.icNavChat, 2),
-                  _buildNavIcon(AssetRes.icNavSettings, 3),
-                ],
+          ),
+          Positioned(
+            top: -10,
+            child: GestureDetector(
+              onTap: onCenterTap,
+              child: Container(
+                decoration: BoxDecoration(color: AppColors.black, shape: .circle, border: .all(color: AppColors.black, width: 4)),
+                padding: .all(NumberConstant.fabPadding),
+                child: SvgPicture.asset(AssetRes.icNavPlane),
               ),
             ),
-            Positioned(
-              top: -18,
-              child: GestureDetector(
-                onTap: onCenterTap,
-                child: Container(
-                  decoration: BoxDecoration(color: AppColors.black, shape: .circle, border: .all(color: AppColors.black, width: 4)),
-                  padding: .all(NumberConstant.fabPadding),
-                  child: SvgPicture.asset(AssetRes.icNavPlane, colorFilter: .mode(AppColors.lime, .srcIn)),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
