@@ -1,5 +1,6 @@
-import 'package:finance_app_ui/core/asset_res.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'dart:ui';
+
+import 'package:finance_app_ui/core/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BackgroundGlow extends StatelessWidget {
@@ -11,14 +12,33 @@ class BackgroundGlow extends StatelessWidget {
       child: Stack(
         children: [
           Align(
-            alignment: const Alignment(-1.4, -1.35),
-            child: SvgPicture.asset(AssetRes.ellipseGlowTop),
+            alignment: const Alignment(-1.15, -1.2),
+            child: _GlowBlob(diameter: 220, opacity: 0.45),
           ),
           Align(
-            alignment: const Alignment(1.2, 1.15),
-            child: SvgPicture.asset(AssetRes.ellipseGlowBottom),
+            alignment: const Alignment(1.25, 1.2),
+            child: _GlowBlob(diameter: 180, opacity: 0.35),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _GlowBlob extends StatelessWidget {
+  final double diameter;
+  final double opacity;
+
+  const _GlowBlob({required this.diameter, required this.opacity});
+
+  @override
+  Widget build(BuildContext context) {
+    return ImageFiltered(
+      imageFilter: ImageFilter.blur(sigmaX: 70, sigmaY: 70),
+      child: Container(
+        width: diameter,
+        height: diameter,
+        decoration: BoxDecoration(color: AppColors.lime.withValues(alpha: opacity), shape: .circle),
       ),
     );
   }

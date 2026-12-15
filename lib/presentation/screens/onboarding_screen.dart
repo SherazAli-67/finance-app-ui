@@ -23,14 +23,94 @@ class OnboardingScreen extends StatelessWidget {
             child: Padding(
               padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.screenTopGap, NumberConstant.horizontalPadding, NumberConstant.screenTopGap),
               child: Column(
-                spacing: 24,
+                spacing: 16,
+                crossAxisAlignment: .stretch,
                 children: [
-                  Expanded(child: _buildHero()),
-                  Text(StringConst.onboardingTitle, style: AppTextStyles.onboardingTitle, textAlign: .center),
+                  Expanded(flex: 5, child: _buildHero(context)),
+                  Text(StringConst.onboardingTitle, style: AppTextStyles.onboardingTitle),
                   Text(StringConst.onboardingSubtitle, style: AppTextStyles.onboardingSubtitle, textAlign: .center),
-                  GestureDetector(
-                    onTap: () => context.go(NamedRoutes.home.routeName),
-                    child: SvgPicture.asset(AssetRes.icArrowNext),
+                  Center(child: _buildNextButton(context)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHero(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardWidth = constraints.maxWidth * 0.5;
+        final cardHeight = cardWidth * 1.57;
+        return Stack(
+          clipBehavior: .none,
+          alignment: .topCenter,
+          children: [
+            Image.asset('assets/images/onboarding_img.png', height: cardHeight,),
+            Positioned(
+              left: -constraints.maxWidth * 0.05,
+              bottom: -constraints.maxHeight * 0.06,
+              width: constraints.maxWidth * 1.42,
+              child: Transform.rotate(
+                angle: 0.147,
+                child: Image.asset(AssetRes.onboardingHand, fit: .contain),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildCard(double width, double height) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(color: AppColors.lime, borderRadius: .circular(21)),
+      clipBehavior: .hardEdge,
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding: .fromLTRB(14, 28, 14, 0),
+              child: Row(
+                mainAxisAlignment: .spaceBetween,
+                crossAxisAlignment: .start,
+                children: [
+                  SvgPicture.asset(AssetRes.mastercardLogo, width: width * 0.28),
+                  Image.asset(AssetRes.chipCard, width: width * 0.16, height: width * 0.16),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: Container(
+              padding: .fromLTRB(14, 14, 14, 14),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment(-0.9, 0),
+                  end: Alignment(1, 0),
+                  colors: [Color(0x70FFFFFF), Color(0xF2FFFFFF)],
+                ),
+              ),
+              child: Column(
+                spacing: 6,
+                crossAxisAlignment: .start,
+                mainAxisAlignment: .center,
+                children: [
+                  Text(StringConst.cardHolderName, style: AppTextStyles.cardHolder, maxLines: 1, overflow: .ellipsis),
+                  Row(
+                    spacing: 6,
+                    children: [
+                      Text(StringConst.cardExpLabel, style: AppTextStyles.cardExpLabel),
+                      Text(StringConst.cardExpValue, style: AppTextStyles.cardExpValue),
+                      const Spacer(),
+                      Transform.flip(flipX: true, child: SvgPicture.asset(AssetRes.visaLogo, width: width * 0.22)),
+                    ],
                   ),
                 ],
               ),
@@ -41,85 +121,17 @@ class OnboardingScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHero() {
-    return Stack(
-      alignment: .center,
-      children: [
-        Align(
-          alignment: const Alignment(0.2, -0.7),
-          child: SvgPicture.asset(AssetRes.stars),
+  Widget _buildNextButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.go(NamedRoutes.home.routeName),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.chipLime,
+          shape: .circle,
+          boxShadow: [BoxShadow(color: AppColors.lime.withValues(alpha: 0.35), blurRadius: 21, offset: const Offset(0, 5))],
         ),
-        Align(
-          alignment: const Alignment(0.1, 0.05),
-          child: Transform.rotate(
-            angle: 0.12,
-            child: _buildCard(),
-          ),
-        ),
-        Align(
-          alignment: const Alignment(0.15, 0.35),
-          child: SvgPicture.asset(AssetRes.cardOrbit),
-        ),
-        Align(
-          alignment: const Alignment(0.85, 0.95),
-          child: Transform.rotate(
-            angle: 0.15,
-            child: Image.asset(AssetRes.onboardingHand, fit: .contain),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCard() {
-    return Container(
-      width: 208,
-      decoration: BoxDecoration(
-        color: AppColors.lime,
-        borderRadius: .circular(21),
-      ),
-      clipBehavior: .hardEdge,
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          Padding(
-            padding: .fromLTRB(14, 24, 14, 80),
-            child: Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [
-                SvgPicture.asset(AssetRes.mastercardLogo),
-                Image.asset(AssetRes.chipCard, width: 32, height: 32),
-              ],
-            ),
-          ),
-          Container(
-            padding: .fromLTRB(14, 18, 14, 18),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment(-0.8, 0),
-                end: Alignment(1, 0),
-                colors: [Color(0x70FFFFFF), Color(0xF2FFFFFF)],
-              ),
-            ),
-            child: Column(
-              spacing: 8,
-              crossAxisAlignment: .start,
-              children: [
-                Text(StringConst.cardHolderName, style: AppTextStyles.cardHolder),
-                Row(
-                  spacing: 6,
-                  children: [
-                    Text(StringConst.cardExpLabel, style: AppTextStyles.cardExpLabel),
-                    Text(StringConst.cardExpValue, style: AppTextStyles.cardExpValue),
-                    const Spacer(),
-                    SvgPicture.asset(AssetRes.visaLogo),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+        padding: .all(20),
+        child: const Icon(Icons.arrow_forward, color: Color(0xFF191C1B), size: 22),
       ),
     );
   }
