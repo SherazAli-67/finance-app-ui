@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-13" y="-13" width="65" height="65"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6.5px);clip-path:url(#bgblur_0_0_6_clip_path);height:100%;width:100%"></div></foreignObject><g id="Frame 45" data-figma-bg-blur-radius="13">
+<rect x="0.5" y="0.5" width="38" height="38" rx="9.5" stroke="#504C4C"/>
+<path id="Vector" d="M26.9996 21.8252V26H22.1824V25.3666H26.2684V21.8255H26.9993L26.9996 21.8252ZM14.473 19.8603H24.5259V20.4941H23.6709V23.1152H15.3275V20.4941H14.4724V19.8603H14.473ZM15.3281 15.8847H23.6715V19.276H15.3281V15.8847ZM16.8172 25.9996H12V21.8248H12.7309V25.3659H16.8169V25.9993L16.8172 25.9996ZM12 17.1748V13H16.8172V13.6334H12.7313V17.1745H12.0003L12 17.1748ZM22.1828 13H27V17.1748H26.2691V13.6337H22.1831V13.0003L22.1828 13Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_6_clip_path" transform="translate(13 13)"><rect x="0.5" y="0.5" width="38" height="38" rx="9.5"/>
+</clipPath></defs>
+</svg>

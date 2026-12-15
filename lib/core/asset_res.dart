@@ -1,3 +1,50 @@
 class AssetRes {
+  static const _imagesPath = 'assets/images/';
+  static const _svgsPath = 'assets/svgs/';
 
+  static const onboardingHand = '${_imagesPath}onboarding_hand.png';
+  static const onboardingCardBg = '${_imagesPath}onboarding_card_bg.png';
+  static const chipCard = '${_imagesPath}chip_card.png';
+  static const avatarDenial = '${_imagesPath}avatar_denial.png';
+  static const txStarbucks = '${_imagesPath}tx_starbucks.png';
+  static const txNetflix = '${_imagesPath}tx_netflix.png';
+  static const txFigma = '${_imagesPath}tx_figma.png';
+  static const txZahir = '${_imagesPath}tx_zahir.png';
+  static const txKelly = '${_imagesPath}tx_kelly.png';
+  static const contactEleanor = '${_imagesPath}contact_eleanor.png';
+  static const contact1 = '${_imagesPath}contact_1.png';
+  static const contact2 = '${_imagesPath}contact_2.png';
+  static const contact3 = '${_imagesPath}contact_3.png';
+  static const contact4 = '${_imagesPath}contact_4.png';
+
+  static const ellipseGlowTop = '${_svgsPath}ellipse_glow_top.svg';
+  static const ellipseGlowBottom = '${_svgsPath}ellipse_glow_bottom.svg';
+  static const stars = '${_svgsPath}stars.svg';
+  static const cardOrbit = '${_svgsPath}card_orbit.svg';
+  static const mastercardLogo = '${_svgsPath}mastercard_logo.svg';
+  static const visaLogo = '${_svgsPath}visa_logo.svg';
+  static const chipMask = '${_svgsPath}chip_mask.svg';
+  static const icArrowNext = '${_svgsPath}ic_arrow_next.svg';
+  static const icBell = '${_svgsPath}ic_bell.svg';
+  static const icArrowRight = '${_svgsPath}ic_arrow_right.svg';
+  static const icReceive = '${_svgsPath}ic_receive.svg';
+  static const icPlus = '${_svgsPath}ic_plus.svg';
+  static const icScan = '${_svgsPath}ic_scan.svg';
+  static const icSend = '${_svgsPath}ic_send.svg';
+  static const icBill = '${_svgsPath}ic_bill.svg';
+  static const icMobile = '${_svgsPath}ic_mobile.svg';
+  static const icMore = '${_svgsPath}ic_more.svg';
+  static const avatarRing = '${_svgsPath}avatar_ring.svg';
+  static const ellipseSelected = '${_svgsPath}ellipse_selected.svg';
+  static const ellipseContactA = '${_svgsPath}ellipse_contact_a.svg';
+  static const ellipseContactB = '${_svgsPath}ellipse_contact_b.svg';
+  static const mastercardMark = '${_svgsPath}mastercard_mark.svg';
+  static const icDropdown = '${_svgsPath}ic_dropdown.svg';
+  static const icArrowLeft = '${_svgsPath}ic_arrow_left.svg';
+  static const icNavPlane = '${_svgsPath}ic_nav_plane.svg';
+  static const icNavHome = '${_svgsPath}ic_nav_home.svg';
+  static const icNavCard = '${_svgsPath}ic_nav_card.svg';
+  static const icNavChat = '${_svgsPath}ic_nav_chat.svg';
+  static const icNavSettings = '${_svgsPath}ic_nav_settings.svg';
+  static const bottomBarShape = '${_svgsPath}bottom_bar_shape.svg';
 }
