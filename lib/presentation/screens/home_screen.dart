@@ -20,25 +20,48 @@ class HomeScreen extends StatelessWidget {
       color: AppColors.background,
       child: Column(
         children: [
-          _buildHeader(context),
+          Expanded(flex: 11, child: _buildHeader(context)),
           Expanded(
-            child: Padding(
-              padding: .symmetric(horizontal: NumberConstant.horizontalPadding),
-              child: Column(
-                spacing: NumberConstant.sectionGap,
-                crossAxisAlignment: .start,
-                children: [
-                  Text(StringConst.recentTransaction, style: AppTextStyles.sectionTitle),
-                  Expanded(
-                    child: ListView.separated(
-                      padding: .only(bottom: 24),
-                      itemCount: AppData.transactions.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: NumberConstant.transactionGap),
-                      itemBuilder: (ctx, i) => _buildTransactionRow(AppData.transactions[i]),
+            flex: 10,
+            child: Stack(
+              children: [
+                Padding(
+                  padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.sectionGap, NumberConstant.horizontalPadding, 0),
+                  child: Column(
+                    spacing: NumberConstant.sectionGap,
+                    crossAxisAlignment: .start,
+                    children: [
+                      Text(StringConst.recentTransaction, style: AppTextStyles.sectionTitle),
+                      Expanded(
+                        child: ListView.separated(
+                          padding: .only(bottom: 96),
+                          itemCount: AppData.transactions.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: NumberConstant.transactionGap),
+                          itemBuilder: (ctx, i) => _buildTransactionRow(AppData.transactions[i]),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: .topCenter,
+                          end: .bottomCenter,
+                          colors: [Color(0x00101010), Color(0x8F000000), AppColors.black],
+                          stops: [0, 0.45, 1],
+                        ),
+                      ),
+                      child: SizedBox(height: 120),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
@@ -56,66 +79,15 @@ class HomeScreen extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: .fromLTRB(NumberConstant.horizontalPadding, 8, NumberConstant.horizontalPadding, 16),
+          padding: .fromLTRB(NumberConstant.horizontalPadding, 8, NumberConstant.horizontalPadding, 12),
           child: Column(
-            spacing: 28,
             children: [
-              Row(
-                spacing: 12,
-                children: [
-                  ClipOval(child: Image.asset(AssetRes.avatarDenial, width: 35, height: 35, fit: .cover)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Text(StringConst.helloDenial, style: AppTextStyles.greeting),
-                        Text(StringConst.welcomeBack, style: AppTextStyles.welcomeBack),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    decoration: BoxDecoration(color: const Color(0x1A000000), borderRadius: .circular(5)),
-                    padding: .all(NumberConstant.bellPadding),
-                    child: SvgPicture.asset(AssetRes.icBell),
-                  ),
-                ],
-              ),
-              Row(
-                crossAxisAlignment: .start,
-                spacing: 40,
-                children: [
-                  Column(
-                    spacing: 18,
-                    children: [
-                      SvgPicture.asset(AssetRes.icPlus),
-                      SvgPicture.asset(AssetRes.icScan),
-                    ],
-                  ),
-                  Expanded(
-                    child: Column(
-                      spacing: 9,
-                      children: [
-                        Column(
-                          spacing: 7,
-                          children: [
-                            Text(StringConst.totalBalance, style: AppTextStyles.totalBalanceLabel),
-                            Text(StringConst.balanceValue, style: AppTextStyles.totalBalanceValue),
-                          ],
-                        ),
-                        Container(
-                          decoration: BoxDecoration(border: .all(color: AppColors.black), borderRadius: .circular(NumberConstant.chipRadius)),
-                          padding: .symmetric(horizontal: NumberConstant.chooseCardHPadding, vertical: NumberConstant.chooseCardVPadding),
-                          child: Text(StringConst.chooseCard, style: AppTextStyles.chooseCard),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: .spaceBetween,
-                children: AppData.quickActions.map((action) => _buildQuickAction(context, action)).toList(),
-              ),
+              _buildGreetingRow(),
+              const Spacer(flex: 2),
+              _buildBalanceSection(),
+              const Spacer(flex: 2),
+              _buildQuickActions(context),
+              const Spacer(),
               Container(
                 width: NumberConstant.dragHandleWidth,
                 height: NumberConstant.dragHandleHeight,
@@ -125,6 +97,81 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildGreetingRow() {
+    return Row(
+      spacing: 12,
+      children: [
+        SizedBox(
+          width: 35,
+          height: 35,
+          child: Stack(
+            alignment: .center,
+            children: [
+              SvgPicture.asset(AssetRes.avatarRing, fit: .contain),
+              ClipOval(child: Image.asset(AssetRes.avatarDenial, width: 31.5, height: 33, fit: .cover)),
+            ],
+          ),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(StringConst.helloDenial, style: AppTextStyles.greeting),
+              Text(StringConst.welcomeBack, style: AppTextStyles.welcomeBack),
+            ],
+          ),
+        ),
+        Container(
+          decoration: BoxDecoration(color: const Color(0x1A000000), borderRadius: .circular(5)),
+          padding: .all(NumberConstant.bellPadding),
+          child: SvgPicture.asset(AssetRes.icBell),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBalanceSection() {
+    return Stack(
+      alignment: .center,
+      children: [
+        Align(
+          alignment: .centerLeft,
+          child: Column(
+            spacing: 18,
+            children: [
+              SvgPicture.asset(AssetRes.icPlus),
+              SvgPicture.asset(AssetRes.icScan),
+            ],
+          ),
+        ),
+        Column(
+          spacing: 9,
+          children: [
+            Column(
+              spacing: 7,
+              children: [
+                Text(StringConst.totalBalance, style: AppTextStyles.totalBalanceLabel),
+                Text(StringConst.balanceValue, style: AppTextStyles.totalBalanceValue),
+              ],
+            ),
+            Container(
+              decoration: BoxDecoration(border: .all(color: AppColors.black), borderRadius: .circular(NumberConstant.chipRadius)),
+              padding: .symmetric(horizontal: NumberConstant.chooseCardHPadding, vertical: NumberConstant.chooseCardVPadding),
+              child: Text(StringConst.chooseCard, style: AppTextStyles.chooseCard),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQuickActions(BuildContext context) {
+    return Row(
+      mainAxisAlignment: .spaceBetween,
+      children: AppData.quickActions.map((action) => _buildQuickAction(context, action)).toList(),
     );
   }
 

@@ -13,38 +13,49 @@ class AppBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Stack(
-        clipBehavior: .none,
-        alignment: .bottomCenter,
-        children: [
-          Positioned.fill(child: CustomPaint(painter: _BottomBarPainter())),
-          Padding(
-            padding: .only(top: 18, bottom: 8),
-            child: Row(
-              mainAxisAlignment: .spaceAround,
-              children: [
-                _buildNavIcon(AssetRes.icNavHome, 0),
-                _buildNavIcon(AssetRes.icNavCard, 1),
-                Padding(padding: .symmetric(horizontal: 24), child: const SizedBox.shrink()),
-                _buildNavIcon(AssetRes.icNavChat, 2),
-                _buildNavIcon(AssetRes.icNavSettings, 3),
-              ],
-            ),
-          ),
-          Positioned(
-            top: -10,
-            child: GestureDetector(
-              onTap: onCenterTap,
-              child: Container(
-                decoration: BoxDecoration(color: AppColors.black, shape: .circle, border: .all(color: AppColors.black, width: 4)),
-                padding: .all(NumberConstant.fabPadding),
-                child: SvgPicture.asset(AssetRes.icNavPlane),
+    return ColoredBox(
+      color: AppColors.background,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 72,
+          child: Stack(
+            clipBehavior: .none,
+            alignment: .bottomCenter,
+            children: [
+              const Positioned.fill(child: CustomPaint(painter: _NotchedBarPainter())),
+              Positioned(
+                left: 4,
+                right: 4,
+                bottom: 16,
+                child: Row(
+                  children: [
+                    Expanded(child: _buildNavIcon(AssetRes.icNavHome, 0)),
+                    Expanded(child: _buildNavIcon(AssetRes.icNavCard, 1)),
+                    const Expanded(child: SizedBox.shrink()),
+                    Expanded(child: _buildNavIcon(AssetRes.icNavChat, 2)),
+                    Expanded(child: _buildNavIcon(AssetRes.icNavSettings, 3)),
+                  ],
+                ),
               ),
-            ),
+              Positioned(
+                top: -14,
+                child: GestureDetector(
+                  onTap: onCenterTap,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.black,
+                      shape: .circle,
+                      border: .all(color: AppColors.background, width: 3),
+                    ),
+                    padding: .all(NumberConstant.fabPadding + 2),
+                    child: SvgPicture.asset(AssetRes.icNavPlane),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -53,31 +64,37 @@ class AppBottomBar extends StatelessWidget {
     final selected = currentIndex == index;
     return GestureDetector(
       onTap: () => onTap(index),
-      child: Padding(
-        padding: .all(NumberConstant.navIconPadding),
-        child: SvgPicture.asset(icon, colorFilter: .mode(selected ? AppColors.lime : AppColors.white, .srcIn)),
+      behavior: .opaque,
+      child: Center(
+        child: Padding(
+          padding: .all(8),
+          child: SvgPicture.asset(icon, colorFilter: .mode(selected ? AppColors.lime : AppColors.white, .srcIn)),
+        ),
       ),
     );
   }
 }
 
-class _BottomBarPainter extends CustomPainter {
+class _NotchedBarPainter extends CustomPainter {
+  const _NotchedBarPainter();
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = AppColors.black;
-    final path = Path();
-    final notchRadius = 28.0;
     final centerX = size.width / 2;
-    path.moveTo(0, 16);
-    path.quadraticBezierTo(0, 0, 16, 0);
-    path.lineTo(centerX - notchRadius - 8, 0);
-    path.cubicTo(centerX - notchRadius + 4, 0, centerX - notchRadius + 8, notchRadius, centerX, notchRadius);
-    path.cubicTo(centerX + notchRadius - 8, notchRadius, centerX + notchRadius - 4, 0, centerX + notchRadius + 8, 0);
-    path.lineTo(size.width - 16, 0);
-    path.quadraticBezierTo(size.width, 0, size.width, 16);
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
-    path.close();
+    final notchDepth = 22.0;
+    final notchHalfWidth = 42.0;
+    final path = Path()
+      ..moveTo(0, 18)
+      ..quadraticBezierTo(0, 8, 14, 8)
+      ..lineTo(centerX - notchHalfWidth - 10, 8)
+      ..cubicTo(centerX - notchHalfWidth + 6, 8, centerX - 22, 8 + notchDepth, centerX, 8 + notchDepth)
+      ..cubicTo(centerX + 22, 8 + notchDepth, centerX + notchHalfWidth - 6, 8, centerX + notchHalfWidth + 10, 8)
+      ..lineTo(size.width - 14, 8)
+      ..quadraticBezierTo(size.width, 8, size.width, 18)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
     canvas.drawPath(path, paint);
   }
 
