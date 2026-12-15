@@ -32,7 +32,7 @@ class HomeScreen extends StatelessWidget {
                     crossAxisAlignment: .start,
                     children: [
                       //StringConst.recentTransaction
-                      Text('', style: AppTextStyles.sectionTitle),
+                      Text(StringConst.recentTransaction, style: AppTextStyles.sectionTitle),
                       Expanded(
                         child: ListView.separated(
                           padding: .only(bottom: 96),
@@ -74,8 +74,8 @@ class HomeScreen extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        // color: AppColors.lime,
-        // borderRadius: BorderRadius.vertical(bottom: Radius.circular(NumberConstant.headerRadius)),
+        color: AppColors.lime,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(NumberConstant.headerRadius)),
       ),
       child: SafeArea(
         bottom: false,
@@ -112,8 +112,9 @@ class HomeScreen extends StatelessWidget {
             alignment: .center,
             children: [
               //avatarRing, fit.contain
+              SvgPicture.asset(AssetRes.avatarRing, fit: .contain,),
               //avatarDenial, width:33, fit.cover
-              ClipOval(child: const SizedBox()),
+              ClipOval(child: Image.asset(AssetRes.avatarDenial, width: 33,)),
             ],
           ),
         ),
@@ -122,9 +123,9 @@ class HomeScreen extends StatelessWidget {
             crossAxisAlignment: .start,
             children: [
               //StringConst.helloSheraz
-              Text('', style: AppTextStyles.greeting),
+              Text(StringConst.helloSheraz, style: AppTextStyles.greeting),
               //StringConst.welcomeBack
-              Text('', style: AppTextStyles.welcomeBack),
+              Text(StringConst.welcomeBack, style: AppTextStyles.welcomeBack),
             ],
           ),
         ),
@@ -132,7 +133,7 @@ class HomeScreen extends StatelessWidget {
           decoration: BoxDecoration(color: const Color(0x1A000000), borderRadius: .circular(5)),
           padding: .all(NumberConstant.bellPadding),
           //icBell
-          child: const SizedBox()
+          child: SvgPicture.asset(AssetRes.icBell)
         ),
       ],
     );
@@ -148,6 +149,8 @@ class HomeScreen extends StatelessWidget {
             spacing: 18,
             children: [
               //icPlus,
+              SvgPicture.asset(AssetRes.icPlus),
+              SvgPicture.asset(AssetRes.icScan)
               //icScan
             ],
           ),
@@ -159,16 +162,16 @@ class HomeScreen extends StatelessWidget {
               spacing: 7,
               children: [
                 //StringConst.totalBalance
-                Text('', style: AppTextStyles.totalBalanceLabel),
+                Text(StringConst.totalBalance, style: AppTextStyles.totalBalanceLabel),
                 //balanceValue
-                Text('', style: AppTextStyles.totalBalanceValue),
+                Text(StringConst.balanceValue, style: AppTextStyles.totalBalanceValue),
               ],
             ),
             Container(
-              // decoration: BoxDecoration(border: .all(color: AppColors.black), borderRadius: .circular(NumberConstant.chipRadius)),
+              decoration: BoxDecoration(border: .all(color: AppColors.black), borderRadius: .circular(NumberConstant.chipRadius)),
               padding: .symmetric(horizontal: NumberConstant.chooseCardHPadding, vertical: NumberConstant.chooseCardVPadding),
               //StringConst.chooseCard
-              child: Text('', style: AppTextStyles.chooseCard),
+              child: Text(StringConst.chooseCard, style: AppTextStyles.chooseCard),
             ),
           ],
         ),
@@ -190,13 +193,13 @@ class HomeScreen extends StatelessWidget {
         spacing: 6,
         children: [
           Container(
-            // decoration: const BoxDecoration(color: AppColors.actionCircle, shape: .circle),
+            decoration: const BoxDecoration(color: AppColors.actionCircle, shape: .circle),
             padding: .all(NumberConstant.actionIconPadding),
             //action.icon
-            child: const SizedBox()
+            child: SvgPicture.asset(action.icon)
           ),
           //action.label
-          Text('', style: AppTextStyles.quickAction),
+          Text(action.label, style: AppTextStyles.quickAction),
         ],
       ),
     );
@@ -207,7 +210,7 @@ class HomeScreen extends StatelessWidget {
       spacing: 10,
       children: [
         //transaction.logo, widthHeight: 40, fit.cover
-        ClipOval(child: const SizedBox()),
+        ClipOval(child: Image.asset(transaction.logo, width: 40,)),
         Expanded(
           child: Column(
             spacing: 3,
@@ -217,18 +220,19 @@ class HomeScreen extends StatelessWidget {
                 spacing: 6,
                 children: [
                   //transaction.name
-                  Text('', style: AppTextStyles.transactionName),
+                  Text(transaction.name, style: AppTextStyles.transactionName),
+                  SvgPicture.asset(AssetRes.icReceive)
                   //icReceive
 
                 ],
               ),
               //transaction.time
-              Text('', style: AppTextStyles.transactionTime),
+              Text(transaction.time, style: AppTextStyles.transactionTime),
             ],
           ),
         ),
         //transaction.amount
-        Text('', style: AppTextStyles.transactionAmount),
+        Text(transaction.amount, style: AppTextStyles.transactionAmount),
       ],
     );
   }

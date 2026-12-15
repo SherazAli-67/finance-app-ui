@@ -1,6 +1,7 @@
 import 'package:finance_app_ui/constants/number_constant.dart';
 import 'package:finance_app_ui/constants/string_const.dart';
 import 'package:finance_app_ui/core/app_colors.dart';
+import 'package:finance_app_ui/core/app_motion.dart';
 import 'package:finance_app_ui/core/app_textstyles.dart';
 import 'package:finance_app_ui/core/asset_res.dart';
 import 'package:finance_app_ui/presentation/widgets/background_glow.dart';
@@ -9,8 +10,123 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen>
+    with TickerProviderStateMixin {
+  static const double _handAngleRest = 0.147;
+  static const double _handAngleFrom = 0.28;
+
+  late final AnimationController _entrance;
+  late final AnimationController _breath;
+  late final Animation<double> _heroFade;
+  late final Animation<double> _heroScale;
+  late final Animation<double> _handAngle;
+  late final Animation<double> _titleFade;
+  late final Animation<Offset> _titleSlide;
+  late final Animation<double> _subtitleFade;
+  late final Animation<Offset> _subtitleSlide;
+  late final Animation<double> _buttonFade;
+  late final Animation<double> _buttonScale;
+  late final Animation<double> _cardBreath;
+
+  bool _pressed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _entrance = AnimationController(vsync: this, duration: AppMotion.entrance);
+    _breath = AnimationController(vsync: this, duration: AppMotion.breath);
+    _cardBreath = Tween<double>(begin: 1, end: AppMotion.breathScaleTo).animate(
+      CurvedAnimation(parent: _breath, curve: Curves.easeInOut),
+    );
+
+    _heroFade = CurvedAnimation(
+      parent: _entrance,
+      curve: const Interval(0.0, 0.45, curve: AppMotion.entranceCurve),
+    );
+    _heroScale = Tween<double>(begin: AppMotion.entranceScaleFrom, end: 1).animate(
+      CurvedAnimation(
+        parent: _entrance,
+        curve: const Interval(0.0, 0.5, curve: AppMotion.entranceCurve),
+      ),
+    );
+    _handAngle = Tween<double>(begin: _handAngleFrom, end: _handAngleRest).animate(
+      CurvedAnimation(
+        parent: _entrance,
+        curve: const Interval(0.05, 0.55, curve: AppMotion.entranceCurve),
+      ),
+    );
+
+    _titleFade = CurvedAnimation(
+      parent: _entrance,
+      curve: const Interval(0.28, 0.58, curve: AppMotion.entranceCurve),
+    );
+    _titleSlide = Tween<Offset>(begin: const Offset(0, 0.18), end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: _entrance,
+        curve: const Interval(0.28, 0.58, curve: AppMotion.entranceCurve),
+      ),
+    );
+
+    _subtitleFade = CurvedAnimation(
+      parent: _entrance,
+      curve: const Interval(0.38, 0.68, curve: AppMotion.entranceCurve),
+    );
+    _subtitleSlide = Tween<Offset>(begin: const Offset(0, 0.18), end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: _entrance,
+        curve: const Interval(0.38, 0.68, curve: AppMotion.entranceCurve),
+      ),
+    );
+
+    _buttonFade = CurvedAnimation(
+      parent: _entrance,
+      curve: const Interval(0.52, 0.9, curve: AppMotion.entranceCurve),
+    );
+    _buttonScale = Tween<double>(begin: AppMotion.entranceScaleFrom, end: 1).animate(
+      CurvedAnimation(
+        parent: _entrance,
+        curve: const Interval(0.52, 0.9, curve: AppMotion.entranceCurve),
+      ),
+    );
+
+    _entrance.addStatusListener((status) {
+      if (status == AnimationStatus.completed && mounted) {
+        _startBreathing();
+      }
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _entrance.value = 1;
+      } else {
+        _entrance.forward();
+      }
+    });
+  }
+
+  void _startBreathing() {
+    if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+    if (!_breath.isAnimating) {
+      _breath.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _entrance.dispose();
+    _breath.dispose();
+    super.dispose();
+  }
+
+  void _goHome() => context.go(NamedRoutes.home.routeName);
 
   @override
   Widget build(BuildContext context) {
@@ -18,21 +134,64 @@ class OnboardingScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // const BackgroundGlow(),
+          const BackgroundGlow(),
           SafeArea(
             child: Padding(
-              padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.screenTopGap, NumberConstant.horizontalPadding, NumberConstant.screenTopGap),
-              child: Column(
-                spacing: 16,
-                // crossAxisAlignment: .stretch,
-                children: [
-                  Expanded(flex: 5, child: _buildHero(context)),
-                  //StringConst.onboardingTitle
-                  Text('', style: AppTextStyles.onboardingTitle),
-                  //StringConst.onboardingSubtitle
-                  Text('', style: AppTextStyles.onboardingSubtitle, textAlign: .center),
-                  // Center(child: _buildNextButton(context)),
-                ],
+              padding: .fromLTRB(
+                NumberConstant.horizontalPadding,
+                NumberConstant.screenTopGap,
+                NumberConstant.horizontalPadding,
+                NumberConstant.screenTopGap,
+              ),
+              child: AnimatedBuilder(
+                animation: _entrance,
+                builder: (context, _) {
+                  return Column(
+                    spacing: 16,
+                    children: [
+                      Expanded(
+                        flex: 5,
+                        child: FadeTransition(
+                          opacity: _heroFade,
+                          child: ScaleTransition(
+                            scale: _heroScale,
+                            child: _buildHero(context),
+                          ),
+                        ),
+                      ),
+                      FadeTransition(
+                        opacity: _titleFade,
+                        child: SlideTransition(
+                          position: _titleSlide,
+                          child: Text(
+                            StringConst.onboardingTitle,
+                            style: AppTextStyles.onboardingTitle,
+                          ),
+                        ),
+                      ),
+                      FadeTransition(
+                        opacity: _subtitleFade,
+                        child: SlideTransition(
+                          position: _subtitleSlide,
+                          child: Text(
+                            StringConst.onboardingSubtitle,
+                            style: AppTextStyles.onboardingSubtitle,
+                            textAlign: .center,
+                          ),
+                        ),
+                      ),
+                      Center(
+                        child: FadeTransition(
+                          opacity: _buttonFade,
+                          child: ScaleTransition(
+                            scale: _buttonScale,
+                            child: _buildNextButton(context),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -50,15 +209,17 @@ class OnboardingScreen extends StatelessWidget {
           clipBehavior: .none,
           alignment: .topCenter,
           children: [
-            //onboardingCard, cardHeight
+            ScaleTransition(
+              scale: _cardBreath,
+              child: Image.asset(AssetRes.onboardingCard, height: cardHeight),
+            ),
             Positioned(
               left: -constraints.maxWidth * 0.1,
               bottom: -constraints.maxHeight * 0.06,
               width: constraints.maxWidth * 1.42,
               child: Transform.rotate(
-                  angle: 0.147,
-                  //onboardingHand, fit.contain
-                  child: const SizedBox()
+                angle: _handAngle.value,
+                child: Image.asset(AssetRes.onboardingHand, fit: .contain),
               ),
             ),
           ],
@@ -125,16 +286,33 @@ class OnboardingScreen extends StatelessWidget {
   }
 
   Widget _buildNextButton(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return GestureDetector(
-      onTap: () => context.go(NamedRoutes.home.routeName),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.chipLime,
-          shape: .circle,
-          boxShadow: [BoxShadow(color: AppColors.lime.withValues(alpha: 0.35), blurRadius: 21, offset: const Offset(0, 5))],
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) {
+        setState(() => _pressed = false);
+        _goHome();
+      },
+      onTapCancel: () => setState(() => _pressed = false),
+      child: AnimatedScale(
+        scale: _pressed ? AppMotion.pressScale : 1,
+        duration: reduceMotion ? Duration.zero : AppMotion.fast,
+        curve: AppMotion.curve,
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.chipLime,
+            shape: .circle,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.lime.withValues(alpha: 0.35),
+                blurRadius: 21,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          padding: .all(20),
+          child: const Icon(Icons.arrow_forward, color: Color(0xFF191C1B), size: 22),
         ),
-        padding: .all(20),
-        child: const Icon(Icons.arrow_forward, color: Color(0xFF191C1B), size: 22),
       ),
     );
   }
