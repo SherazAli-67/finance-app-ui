@@ -2,6 +2,7 @@ class AssetRes {
   static const _imagesPath = 'assets/images/';
   static const _svgsPath = 'assets/svgs/';
 
+  static const onboardingCard = '${_imagesPath}onboarding_img.png';
   static const onboardingHand = '${_imagesPath}onboarding_hand.png';
   static const onboardingCardBg = '${_imagesPath}onboarding_card_bg.png';
   static const chipCard = '${_imagesPath}chip_card.png';

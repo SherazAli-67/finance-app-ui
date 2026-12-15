@@ -7,7 +7,7 @@ import 'package:finance_app_ui/core/models/transaction_model.dart';
 
 class AppData {
   static const balance = StringConst.balanceValue;
-  static const greeting = StringConst.helloDenial;
+  static const greeting = StringConst.helloSheraz;
 
   static const currencies = [StringConst.eur, StringConst.usd, StringConst.usd];
 

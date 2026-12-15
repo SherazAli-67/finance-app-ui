@@ -18,18 +18,20 @@ class OnboardingScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          const BackgroundGlow(),
+          // const BackgroundGlow(),
           SafeArea(
             child: Padding(
               padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.screenTopGap, NumberConstant.horizontalPadding, NumberConstant.screenTopGap),
               child: Column(
                 spacing: 16,
-                crossAxisAlignment: .stretch,
+                // crossAxisAlignment: .stretch,
                 children: [
                   Expanded(flex: 5, child: _buildHero(context)),
-                  Text(StringConst.onboardingTitle, style: AppTextStyles.onboardingTitle),
-                  Text(StringConst.onboardingSubtitle, style: AppTextStyles.onboardingSubtitle, textAlign: .center),
-                  Center(child: _buildNextButton(context)),
+                  //StringConst.onboardingTitle
+                  Text('', style: AppTextStyles.onboardingTitle),
+                  //StringConst.onboardingSubtitle
+                  Text('', style: AppTextStyles.onboardingSubtitle, textAlign: .center),
+                  // Center(child: _buildNextButton(context)),
                 ],
               ),
             ),
@@ -48,14 +50,15 @@ class OnboardingScreen extends StatelessWidget {
           clipBehavior: .none,
           alignment: .topCenter,
           children: [
-            Image.asset('assets/images/onboarding_img.png', height: cardHeight,),
+            //onboardingCard, cardHeight
             Positioned(
-              left: -constraints.maxWidth * 0.05,
+              left: -constraints.maxWidth * 0.1,
               bottom: -constraints.maxHeight * 0.06,
               width: constraints.maxWidth * 1.42,
               child: Transform.rotate(
-                angle: 0.147,
-                child: Image.asset(AssetRes.onboardingHand, fit: .contain),
+                  angle: 0.147,
+                  //onboardingHand, fit.contain
+                  child: const SizedBox()
               ),
             ),
           ],

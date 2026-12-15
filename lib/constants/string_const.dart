@@ -2,7 +2,7 @@ class StringConst {
   static const appTitle = 'Finance App';
   static const onboardingTitle = 'Easy Banking Simple Way';
   static const onboardingSubtitle = 'Connect Your Money With Your Friends, Family & Experience';
-  static const helloDenial = 'Hello Denial,';
+  static const helloSheraz = 'Hello Sheraz,';
   static const welcomeBack = 'Welcome back';
   static const totalBalance = 'Total Balance';
   static const balanceValue = '\$25,857';
